@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Explorer | Gear</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="https://www.x3dom.org/download/x3dom.js"></script>
+  <link rel="stylesheet" href="https://www.x3dom.org/download/x3dom.css" />
+  <style>
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .product-card {
+      background: rgba(0, 212, 255, 0.02);
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      padding: 0;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0, 212, 255, 0.12);
+      border-color: rgba(0, 212, 255, 0.35);
+    }
+
+    .product-viewer {
+      height: 240px;
+      background: rgba(5, 15, 32, 0.9);
+      position: relative;
+    }
+
+    .product-viewer x3d {
+      width: 100%;
+      height: 240px;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--star-white);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--accent-gold);
+      text-shadow: var(--glow-gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .product-desc {
+      color: rgba(232, 244, 253, 0.5);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.5rem;
+      letter-spacing: 0.2em;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cursor"></div>
+  <div class="cursor-ring"></div>
+  <div class="stars-bg"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">SPACE&nbsp;EXPLORER</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Mission.html">Mission</a></li>
+      <li><a href="Products.html">Gear</a></li>
+      <li><a href="Team.html">Crew</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-content">
+
+    <div class="page-h">
+      <div class="page-h-inner">
+        <div class="accent-line"></div>
+        <p class="section-label">X3D Product Showcase</p>
+        <h1 class="section-title" style="font-size:clamp(2rem,5vw,4rem);">
+          Explorer <span style="color:var(--accent-gold)">Gear</span>
+        </h1>
+        <p class="section-body">
+          Interactive 3D product views-rotate and inspect every item before you launch.
+        </p>
+      </div>
+    </div>
+
+    <section style="max-width:1300px; padding:4rem 3rem;">
+
+      <div class="product-grid">
+
+        <!-- Product 1: Rocket -->
+        <div class="product-card reveal">
+          <div class="product-viewer">
+            <x3d>
+              <scene>
+                <background skyColor="0.01 0.04 0.1"></background>
+                <viewpoint position="0 2 10" description="Rocket View"></viewpoint>
+                <directionalLight direction="0 -1 -1" intensity="1.1" color="1 0.95 0.85"></directionalLight>
+                <ambientLight intensity="0.2"></ambientLight>
+
+                <!-- Rocket body -->
+                <transform DEF="ROCKET_ROT">
+                  <timeSensor DEF="ROCKET_T" cycleInterval="8" loop="true"></timeSensor>
+                  <orientationInterpolator DEF="ROCKET_I" key="0 0.5 1"
+                    keyValue="0 1 0 0, 0 1 0 3.14159, 0 1 0 6.28318">
+                  </orientationInterpolator>
+                  <route fromNode="ROCKET_T" fromField="fraction_changed" toNode="ROCKET_I" toField="set_fraction">
+                  </route>
+                  <route fromNode="ROCKET_I" fromField="value_changed" toNode="ROCKET_ROT" toField="set_rotation">
+                  </route>
+
+                  <!-- Body cylinder -->
+                  <shape>
+                    <appearance>
+                      <material diffuseColor="0.9 0.9 0.95" specularColor="1 1 1" shininess="0.9"></material>
+                    </appearance>
+                    <cylinder radius="0.6" height="3.5"></cylinder>
+                  </shape>
+                  <!-- Nose cone -->
+                  <transform translation="0 2.25 0">
+                    <shape>
+                      <appearance>
+                        <material diffuseColor="0.85 0.1 0.1" specularColor="0.9 0.5 0.5" shininess="0.7"></material>
+                      </appearance>
+                      <cone bottomRadius="0.6" height="1.5"></cone>
+                    </shape>
+                  </transform>
+                  <!-- Fins -->
+                  <transform translation="0.7 -1.5 0" rotation="0 0 1 0.4">
+                    <shape>
+                      <appearance>
+                        <material diffuseColor="0.85 0.1 0.1"></material>
+                      </appearance>
+                      <box size="0.5 1 0.08"></box>
+                    </shape>
+                  </transform>
+                  <transform translation="-0.7 -1.5 0" rotation="0 0 1 -0.4">
+                    <shape>
+                      <appearance>
+                        <material diffuseColor="0.85 0.1 0.1"></material>
+                      </appearance>
+                      <box size="0.5 1 0.08"></box>
+                    </shape>
+                  </transform>
+                  <transform translation="0 -1.5 0.7" rotation="1 0 0 -0.4">
+                    <shape>
+                      <appearance>
+                        <material diffuseColor="0.85 0.1 0.1"></material>
+                      </appearance>
+                      <box size="0.08 1 0.5"></box>
+                    </shape>
+                  </transform>
+                  <!-- Engine nozzle -->
+                  <transform translation="0 -2.2 0">
+                    <shape>
+                      <appearance>
+                        <material diffuseColor="0.4 0.4 0.45" specularColor="0.9 0.9 0.9" shininess="0.8"></material>
+                      </appearance>
+                      <cone bottomRadius="0.75" height="0.6" topRadius="0.5"></cone>
+                    </shape>
+                  </transform>
+                  <!-- Window -->
+                  <transform translation="0 0.8 0.62">
+                    <shape>
+                      <appearance>
+                        <material diffuseColor="0.3 0.7 1" emissiveColor="0.05 0.2 0.4" transparency="0.3"></material>
+                      </appearance>
+                      <sphere radius="0.22"></sphere>
+                    </shape>
+                  </transform>
+                  <touchSensor DEF="ROCKET_TOUCH" description="Explorer Rocket Mk-IV"></touchSensor>
+                </transform>
+              </scene>
+            </x3d>
+          </div>
+          <div class="product-info">
+            <div class="product-name">EXPLORER ROCKET MK-IV</div>
+            <div class="product-price">$2.4B</div>
+            <p class="product-desc">Next-gen single-stage-to-orbit vehicle with composite fuselage and adaptive fins.
+              Auto-rotate X3D view.</p>
+            <span class="badge">X3D INTERACTIVE</span>
+          </div>
+        </div>
+
+        <!-- Product 2: Satellite -->
+        <div class="product-card reveal" style="transition-delay:0.1s;">
+          <div class="product-viewer">
+            <x3d>
+              <scene>
+                <background skyColor="0.01 0.04 0.1"></background>
+                <viewpoint position="0 0 10" description="Satellite View"></viewpoint>
+                <directionalLight direction="-1 -1 -0.5" intensity="1.2" color="1 0.95 0.85"></directionalLight>
+                <ambientLight intensity="0.15"></ambientLight>
+
+                <transform DEF="SAT_ROT2">
+                  <timeSensor DEF="SAT_T2" cycleInterval="10" loop="true"></timeSensor>
+                  <orientationInterpolator DEF="SAT_I2" key="0 0.5 1"
+                    keyValue="0 1 0.3 0, 0 1 0.3 3.14159, 0 1 0.3 6.28318">
+                  </orientationInterpolator>
+                  <route fromNode="SAT_T2" fromField="fraction_changed" toNode="SAT_I2" toField="set_fraction"></route>
+                  <route fromNode="SAT_I2" fromField="value_changed" toNode="SAT_ROT2" toField="set_rotation"></route>
+
+                  <!-- Core box -->
+                  <shape>
+                    <appearance>
+                      <material diffuseColor="0.7 0.7 0.75" specularColor="1 1 1" shininess="0.85"></material>
+                    </appearance>
+                    <box size="1.4 1.8 1.4"></box>
+                  </shape>
+                  <!-- Solar panels L -->
+                  <transform translation="-2.8 0 0">
+                    <shape>
+                      <appearance>
+                        <material diffuseColor="0.1 0.15 0.85" emissiveColor="0.02 0.04 0.2" specularColor="0.5 0.5 1"
+                          shininess="0.9"></material>
+                      </appearance>
+                      <box size="3.5 1.5 0.06"></box>
+                    </shape>
+                  </transform>
+                  <!-- Solar panels R -->
+                  <transform translation="2.8 0 0">
+                    <shape>
+                      <appearance>
+                        <material diffuseColor="0.1 0.15 0.85" emissiveColor="0.02 0.04 0.2" specularColor="0.5 0.5 1"
+                          shininess="0.9"></material>
+                      </appearance>
+                      <box size="3.5 1.5 0.06"></box>
+                    </shape>
+                  </transform>
+                  <!-- Antenna dish -->
+                  <transform translation="0 1.1 0">
+                    <shape>
+                      <appearance>
+                        <material diffuseColor="0.85 0.82 0.78" specularColor="1 1 1" shininess="0.95"></material>
+                      </appearance>
+                      <cone bottomRadius="0.6" height="0.25"></cone>
+                    </shape>
+                  </transform>
+                  <touchSensor description="Orbital Comms Satellite"></touchSensor>
+                </transform>
+              </scene>
+            </x3d>
+          </div>
+          <div class="product-info">
+            <div class="product-name">ORBITAL COMMS SATELLITE</div>
+            <div class="product-price">$890M</div>
+            <p class="product-desc">High-bandwidth communication satellite with tri-axis solar panels and phased-array
+              antenna system.</p>
+            <span class="badge">X3D INTERACTIVE</span>
+          </div>
+        </div>
+
+        <!-- Product 3: Space Helmet -->
+        <div class="product-card reveal" style="transition-delay:0.2s;">
+          <div class="product-viewer">
+            <x3d>
+              <scene>
+                <background skyColor="0.01 0.04 0.1"></background>
+                <viewpoint position="0 0 8" description="Helmet View"></viewpoint>
+                <directionalLight direction="-0.5 -1 -0.5" intensity="1.1" color="1 0.97 0.9"></directionalLight>
+                <pointLight location="2 2 3" intensity="0.5" color="0.5 0.8 1"></pointLight>
+                <ambientLight intensity="0.2"></ambientLight>
+
+                <transform DEF="HELM_ROT">
+                  <timeSensor DEF="HELM_T" cycleInterval="9" loop="true"></timeSensor>
+                  <orientationInterpolator DEF="HELM_I" key="0 0.5 1" keyValue="0 1 0 0, 0 1 0 3.14159, 0 1 0 6.28318">
+                  </orientationInterpolator>
+                  <route fromNode="HELM_T" fromField="fraction_changed" toNode="HELM_I" toField="set_fraction"></route>
+                  <route fromNode="HELM_I" fromField="value_changed" toNode="HELM_ROT" toField="set_rotation"></route>
+
+                  <!-- Helmet dome -->
+                  <shape>
+                    <appearance>
+                      <material diffuseColor="0.92 0.92 0.94" specularColor="1 1 1" shininess="0.95"></material>
+                    </appearance>
+                    <sphere radius="1.5"></sphere>
+                  </shape>
+                  <!-- Gold visor -->
+                  <transform translation="0 0.1 1.1" rotation="1 0 0 0.4">
+                    <shape>
+                      <appearance>
+                        <material diffuseColor="0.9 0.7 0.1" specularColor="1 1 0.5" shininess="1.0"
+                          emissiveColor="0.15 0.1 0" transparency="0.15"></material>
+                      </appearance>
+                      <sphere radius="1.05"></sphere>
+                    </shape>
+                  </transform>
+                  <!-- Neck ring -->
+                  <transform translation="0 -1.35 0">
+                    <shape>
+                      <appearance>
+                        <material diffuseColor="0.55 0.55 0.6" specularColor="0.9 0.9 0.9" shininess="0.8"></material>
+                      </appearance>
+                      <cylinder radius="1.1" height="0.3"></cylinder>
+                    </shape>
+                  </transform>
+                  <touchSensor description="EVA Helmet Pro X"></touchSensor>
+                </transform>
+              </scene>
+            </x3d>
+          </div>
+          <div class="product-info">
+            <div class="product-name">EVA HELMET PRO X</div>
+            <div class="product-price">$485K</div>
+            <p class="product-desc">Extra-vehicular activity helmet with gold-coated visor for solar radiation shielding
+              and integrated HUD.</p>
+            <span class="badge">X3D INTERACTIVE</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="logo">SPACE EXPLORER</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Mission.html">Mission</a></li>
+      <li><a href="Products.html">Gear</a></li>
+      <li><a href="Team.html">Crew</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+    <p>Final Project 34501 · Website Immersive Browser Experience</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

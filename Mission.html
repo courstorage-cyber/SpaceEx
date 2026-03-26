@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Explorer | Mission</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="https://www.x3dom.org/download/x3dom.js"></script>
+  <link rel="stylesheet" href="https://www.x3dom.org/download/x3dom.css" />
+  <style>
+    .mission-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: rgba(0, 212, 255, 0.2);
+      line-height: 1;
+      min-width: 60px;
+    }
+
+    .step-content h3 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-content p {
+      color: rgba(232, 244, 253, 0.6);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .timeline-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      box-shadow: var(--glow-cyan);
+      margin-top: 0.4rem;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cursor"></div>
+  <div class="cursor-ring"></div>
+  <div class="stars-bg"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">SPACE&nbsp;EXPLORER</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Mission.html">Mission</a></li>
+      <li><a href="Products.html">Gear</a></li>
+      <li><a href="Team.html">Crew</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-content">
+
+    <div class="page-h">
+      <div class="page-h-inner">
+        <div class="accent-line"></div>
+        <p class="section-label">X3D Scene · Space Station</p>
+        <h1 class="section-title" style="font-size:clamp(2rem,5vw,4rem);">
+          The <span style="color:var(--accent-cyan)">Mission</span>
+        </h1>
+        <p class="section-body">
+          Explore our interactive X3D space station model. Use mouse controls to orbit the structure.
+        </p>
+      </div>
+    </div>
+
+    <!-- X3D Space Station Scene -->
+    <section style="max-width:1300px; padding:3rem 3rem 2rem;">
+      <div class="x3d-wrapper reveal">
+        <x3d width="100%" height="460px">
+          <scene>
+            <!-- Viewpoint: orbital perspective -->
+            <viewpoint position="0 6 22" orientation="1 0 0 -0.25" description="Station View"></viewpoint>
+
+            <background skyColor="0.01 0.04 0.1"></background>
+
+            <!-- Lights -->
+            <directionalLight direction="-1 -1 -0.5" intensity="1.0" color="1 0.95 0.8"></directionalLight>
+            <pointLight location="0 4 0" intensity="0.6" color="0.6 0.8 1" radius="30"></pointLight>
+            <ambientLight intensity="0.1"></ambientLight>
+
+            <!-- ── SPACE STATION CORE MODULE ── -->
+            <transform translation="0 0 0">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.7 0.75 0.8" specularColor="1 1 1" shininess="0.8"
+                    emissiveColor="0.05 0.05 0.06"></material>
+                </appearance>
+                <cylinder radius="1.2" height="5"></cylinder>
+              </shape>
+            </transform>
+
+            <!-- End caps -->
+            <transform translation="0 2.5 0">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.65 0.7 0.75" specularColor="0.9 0.9 0.9" shininess="0.7"></material>
+                </appearance>
+                <sphere radius="1.22"></sphere>
+              </shape>
+            </transform>
+            <transform translation="0 -2.5 0">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.65 0.7 0.75" specularColor="0.9 0.9 0.9" shininess="0.7"></material>
+                </appearance>
+                <sphere radius="1.22"></sphere>
+              </shape>
+            </transform>
+
+            <!-- ── SOLAR PANELS (left) ── -->
+            <transform translation="-5 0 0">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.1 0.2 0.8" specularColor="0.5 0.5 1" shininess="0.9"
+                    emissiveColor="0.02 0.05 0.25"></material>
+                </appearance>
+                <box size="6 3 0.08"></box>
+              </shape>
+            </transform>
+            <!-- Solar panel connector -->
+            <transform translation="-2 0 0">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.6 0.6 0.65"></material>
+                </appearance>
+                <box size="1.6 0.25 0.25"></box>
+              </shape>
+            </transform>
+            <!-- Solar panel cell lines (thin boxes) -->
+            <transform translation="-5 0 0.05">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.05 0.1 0.5" emissiveColor="0 0.02 0.12"></material>
+                </appearance>
+                <box size="5.8 0.05 0.01"></box>
+              </shape>
+            </transform>
+
+            <!-- ── SOLAR PANELS (right) ── -->
+            <transform translation="5 0 0">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.1 0.2 0.8" specularColor="0.5 0.5 1" shininess="0.9"
+                    emissiveColor="0.02 0.05 0.25"></material>
+                </appearance>
+                <box size="6 3 0.08"></box>
+              </shape>
+            </transform>
+            <transform translation="2 0 0">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.6 0.6 0.65"></material>
+                </appearance>
+                <box size="1.6 0.25 0.25"></box>
+              </shape>
+            </transform>
+
+            <!-- ── DOCKING PORT ── -->
+            <transform translation="0 0 1.2" rotation="1 0 0 1.5708">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.5 0.55 0.6" specularColor="0.8 0.8 0.8" shininess="0.6"></material>
+                </appearance>
+                <cylinder radius="0.5" height="1.5"></cylinder>
+              </shape>
+            </transform>
+
+            <!-- ── ROTATING ANTENNA ── -->
+            <transform DEF="ANTENNA_GROUP" translation="0 3.2 0">
+              <timeSensor DEF="ANT_TIMER" cycleInterval="6" loop="true"></timeSensor>
+              <orientationInterpolator DEF="ANT_SPIN" key="0 0.5 1" keyValue="0 1 0 0, 0 1 0 3.14159, 0 1 0 6.28318">
+              </orientationInterpolator>
+              <route fromNode="ANT_TIMER" fromField="fraction_changed" toNode="ANT_SPIN" toField="set_fraction"></route>
+              <route fromNode="ANT_SPIN" fromField="value_changed" toNode="ANTENNA_GROUP" toField="set_rotation">
+              </route>
+
+              <!-- Dish -->
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.85 0.82 0.75" specularColor="1 1 1" shininess="0.95"></material>
+                </appearance>
+                <cone bottomRadius="0.8" height="0.3"></cone>
+              </shape>
+              <!-- Mast -->
+              <transform translation="0 0.5 0">
+                <shape>
+                  <appearance>
+                    <material diffuseColor="0.6 0.6 0.6"></material>
+                  </appearance>
+                  <cylinder radius="0.04" height="1"></cylinder>
+                </shape>
+              </transform>
+            </transform>
+
+            <!-- ── TOUCH SENSOR on station core ── -->
+            <transform translation="0 0 0">
+              <touchSensor DEF="STATION_TOUCH" description="Space Station Core-Click to interact"></touchSensor>
+            </transform>
+
+            <!-- ── PROXIMITY SENSOR ── -->
+            <proximitySensor DEF="PROX_SENSOR" size="30 30 30" center="0 0 0"></proximitySensor>
+
+          </scene>
+        </x3d>
+        <span class="x3d-label">X3D Space Station · Antenna rotates in real time</span>
+      </div>
+      <p class="x3d-hint">🛸 Rotating antenna powered by TimeSensor + OrientationInterpolator · Click the station core
+        (TouchSensor)</p>
+    </section>
+
+    <!-- Mission steps -->
+    <section style="max-width:1300px; padding:2rem 3rem 5rem;">
+      <div class="two-col">
+        <div class="reveal">
+          <p class="section-label">Mission Objectives</p>
+          <h2 class="section-title">What We're <span style="color:var(--accent-cyan)">Doing</span> Out There</h2>
+          <div class="mission-steps" style="margin-top:2rem;">
+            <div class="step">
+              <div class="step-num">01</div>
+              <div style="display:flex; gap:1rem;">
+                <div class="timeline-dot" style="margin-top:0.3rem;"></div>
+                <div class="step-content">
+                  <h3>Launch & Orbit Insertion</h3>
+                  <p>The crew reaches the station using next-gen propulsion, achieving stable low orbit within 8 hours.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">02</div>
+              <div style="display:flex; gap:1rem;">
+                <div class="timeline-dot" style="margin-top:0.3rem;"></div>
+                <div class="step-content">
+                  <h3>Station Operations</h3>
+                  <p>Crew rotates experiments, maintains solar arrays, and operates the rotating antenna for deep-space
+                    comms.</p>
+                </div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">03</div>
+              <div style="display:flex; gap:1rem;">
+                <div class="timeline-dot" style="margin-top:0.3rem;"></div>
+                <div class="step-content">
+                  <h3>Deep Space Research</h3>
+                  <p>Conducting planetary science, microgravity biology, and interstellar signal monitoring.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="info-grid" style="grid-template-columns:1fr 1fr; margin-top:0;">
+            <div class="info-card">
+              <div class="info-card-icon">📡</div>
+              <h3>Antenna Sensor</h3>
+              <p>TimeSensor drives the OrientationInterpolator to animate the dish continuously.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-icon">💡</div>
+              <h3>Point Light</h3>
+              <p>A PointLight node simulates interior glow from the station docking bay.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-icon">🎯</div>
+              <h3>Touch Sensor</h3>
+              <p>Click the station core-a TouchSensor node registers user interaction events.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-icon">📍</div>
+              <h3>Proximity Sensor</h3>
+              <p>ProximitySensor detects camera entry into the scene volume.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="logo">SPACE EXPLORER</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Mission.html">Mission</a></li>
+      <li><a href="Products.html">Gear</a></li>
+      <li><a href="Team.html">Crew</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+    <p>Final Project 34501 · Website Immersive Browser Experience</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

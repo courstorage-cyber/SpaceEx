@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Explorer | Home</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- X3DOM for X3D rendering in browser -->
+  <script src="https://www.x3dom.org/download/x3dom.js"></script>
+  <link rel="stylesheet" href="https://www.x3dom.org/download/x3dom.css" />
+  <style>
+    /* 3D model viewer uses model-viewer for GLB on homepage */
+    model-viewer {
+      width: 100%;
+      height: 500px;
+      background: transparent;
+      --progress-bar-color: transparent;
+    }
+
+    .h-viewer-wrap {
+      position: relative;
+      width: 520px;
+      flex-shrink: 0;
+    }
+
+    .h-viewer-glow {
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(ellipse at center, rgba(0, 212, 255, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 212, 255, 0.15);
+      animation: spin var(--s, 8s) linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+  <!-- model-viewer for GLB rendering -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Starfield background -->
+  <div class="stars-bg"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html" class="nav-logo">SPACE&nbsp;EXPLORER</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Mission.html">Mission</a></li>
+      <li><a href="Products.html">Gear</a></li>
+      <li><a href="Team.html">Crew</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-content">
+
+    <!-- H  -->
+    <section class="h" style="padding-top:6rem; padding-bottom:2rem; max-width:100%;">
+      <div
+        style="display:flex; align-items:center; justify-content:space-between; gap:4rem; max-width:1300px; margin:0 auto; width:100%; flex-wrap:wrap;">
+
+        <!-- Text -->
+        <div class="h-text" style="text-align:left; max-width:560px;">
+          <p class="h-eyebrow">X3D Immersive Browser Experience</p>
+          <h1 class="h-title">
+            <span style="display:block;">EXPLORE THE</span>
+            <span class="line-cyan" style="display:block;">FINAL</span>
+            <span class="line-gold" style="display:block;">FRONTIER</span>
+          </h1>
+          <p class="h-sub">
+            An interactive 3D space exploration platform. Navigate immersive X3D scenes,
+            meet your sphere crew, and discover the next era of space technology-right in your browser.
+          </p>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <a href="Mission.html" class="btn-primary">Launch Mission</a>
+            <a href="Products.html" class="btn-primary"
+              style="border-color:var(--accent-gold); color:var(--accent-gold);">View Gear</a>
+          </div>
+        </div>
+
+        <!-- sphere model-viewer -->
+        <div class="h-viewer-wrap">
+          <div class="h-viewer-glow"></div>
+          <!-- Orbit decorations -->
+          <div class="orbit-ring" style="width:420px;height:420px;top:50%;left:50%;margin:-210px 0 0 -210px;--s:12s;">
+          </div>
+          <div class="orbit-ring"
+            style="width:540px;height:540px;top:50%;left:50%;margin:-270px 0 0 -270px;--s:20s;animation-direction:reverse;opacity:0.5;">
+          </div>
+
+          <model-viewer src="assets/models/sphere.glb" alt="3D sphere model" auto-rotate camera-controls
+            shadow-intensity="1" exposure="1" style="height:480px;"></model-viewer>
+          <p class="x3d-hint">Click &amp; drag to rotate · Scroll to zoom</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── INTRO X3D SCENE-Solar System ── -->
+    <section style="max-width:1300px; padding:4rem 3rem;">
+      <div class="reveal">
+        <p class="section-label">X3D Interactive Scene</p>
+        <h2 class="section-title">Our <span style="color:var(--accent-cyan)">Solar System</span> in 3D</h2>
+        <p class="section-body" style="margin-bottom:2rem;">
+          Below is an embedded X3D scene built with X3DOM. Interact with the scene directly in the browser —
+          no plugins required. Use your mouse to orbit, pan, and zoom the 3D space environment.
+        </p>
+      </div>
+
+      <div class="x3d-wrapper reveal">
+        <x3d width="100%" height="420px">
+          <scene>
+            <!-- Viewpoint: looking at solar system from angle -->
+            <viewpoint id="mainView" position="0 8 25" orientation="1 0 0 -0.28" description="Solar System View">
+            </viewpoint>
+
+            <!-- Background-deep space -->
+            <background skyColor="0.008 0.043 0.094"></background>
+
+            <!-- Directional sun light -->
+            <directionalLight direction="-1 -0.5 -0.5" intensity="0.9" color="1 0.97 0.85"></directionalLight>
+            <ambientLight intensity="0.15"></ambientLight>
+
+            <!-- === SUN === -->
+            <transform translation="0 0 0">
+              <shape>
+                <appearance>
+                  <material emissiveColor="1 0.7 0" diffuseColor="1 0.6 0" specularColor="1 1 0.5" shininess="0.9">
+                  </material>
+                </appearance>
+                <sphere radius="2.2"></sphere>
+              </shape>
+            </transform>
+
+            <!-- === EARTH-with rotation animation === -->
+            <transform DEF="EARTH_ORBIT">
+              <timeSensor DEF="EARTH_TIMER" cycleInterval="12" loop="true"></timeSensor>
+              <orientationInterpolator DEF="EARTH_SPIN" key="0 0.5 1" keyValue="0 1 0 0, 0 1 0 3.14159, 0 1 0 6.28318">
+              </orientationInterpolator>
+              <route fromNode="EARTH_TIMER" fromField="fraction_changed" toNode="EARTH_SPIN" toField="set_fraction">
+              </route>
+              <route fromNode="EARTH_SPIN" fromField="value_changed" toNode="EARTH_ORBIT" toField="set_rotation">
+              </route>
+
+              <transform translation="8 0 0">
+                <!-- Self-rotation -->
+                <transform DEF="EARTH_SELF">
+                  <timeSensor DEF="EARTH_SELF_TIMER" cycleInterval="3" loop="true"></timeSensor>
+                  <orientationInterpolator DEF="EARTH_SELF_SPIN" key="0 0.5 1"
+                    keyValue="0 1 0 0, 0 1 0 3.14159, 0 1 0 6.28318">
+                  </orientationInterpolator>
+                  <route fromNode="EARTH_SELF_TIMER" fromField="fraction_changed" toNode="EARTH_SELF_SPIN"
+                    toField="set_fraction"></route>
+                  <route fromNode="EARTH_SELF_SPIN" fromField="value_changed" toNode="EARTH_SELF"
+                    toField="set_rotation"></route>
+                  <shape>
+                    <appearance>
+                      <material diffuseColor="0.1 0.4 0.9" specularColor="0.5 0.8 1" shininess="0.6"
+                        emissiveColor="0.02 0.08 0.2"></material>
+                    </appearance>
+                    <sphere radius="0.9"></sphere>
+                  </shape>
+                </transform>
+
+                <!-- Moon -->
+                <transform translation="1.6 0 0">
+                  <shape>
+                    <appearance>
+                      <material diffuseColor="0.7 0.7 0.65" specularColor="0.4 0.4 0.4" shininess="0.1"></material>
+                    </appearance>
+                    <sphere radius="0.25"></sphere>
+                  </shape>
+                </transform>
+              </transform>
+            </transform>
+
+            <!-- === MARS === -->
+            <transform DEF="MARS_ORBIT">
+              <timeSensor DEF="MARS_TIMER" cycleInterval="22" loop="true"></timeSensor>
+              <orientationInterpolator DEF="MARS_SPIN" key="0 0.5 1" keyValue="0 1 0 0, 0 1 0 3.14159, 0 1 0 6.28318">
+              </orientationInterpolator>
+              <route fromNode="MARS_TIMER" fromField="fraction_changed" toNode="MARS_SPIN" toField="set_fraction">
+              </route>
+              <route fromNode="MARS_SPIN" fromField="value_changed" toNode="MARS_ORBIT" toField="set_rotation"></route>
+              <transform translation="13 0 0">
+                <shape>
+                  <appearance>
+                    <material diffuseColor="0.78 0.28 0.12" specularColor="0.4 0.2 0.1" shininess="0.2"></material>
+                  </appearance>
+                  <sphere radius="0.6"></sphere>
+                </shape>
+              </transform>
+            </transform>
+
+            <!-- === SATURN === -->
+            <transform DEF="SAT_ORBIT">
+              <timeSensor DEF="SAT_TIMER" cycleInterval="40" loop="true"></timeSensor>
+              <orientationInterpolator DEF="SAT_SPIN" key="0 0.5 1" keyValue="0 1 0 0, 0 1 0 3.14159, 0 1 0 6.28318">
+              </orientationInterpolator>
+              <route fromNode="SAT_TIMER" fromField="fraction_changed" toNode="SAT_SPIN" toField="set_fraction"></route>
+              <route fromNode="SAT_SPIN" fromField="value_changed" toNode="SAT_ORBIT" toField="set_rotation"></route>
+
+              <transform translation="19 0 0">
+                <!-- Body -->
+                <shape>
+                  <appearance>
+                    <material diffuseColor="0.9 0.78 0.55" specularColor="0.5 0.45 0.3" shininess="0.3"></material>
+                  </appearance>
+                  <sphere radius="1.1"></sphere>
+                </shape>
+                <!-- Ring -->
+                <transform rotation="1 0 0 1.5">
+                  <shape>
+                    <appearance>
+                      <material diffuseColor="0.85 0.75 0.5" transparency="0.4"></material>
+                    </appearance>
+                    <cylinder radius="2.2" height="0.08"></cylinder>
+                  </shape>
+                </transform>
+              </transform>
+            </transform>
+
+            <!-- Asteroid belt (small boxes) -->
+            <transform translation="11 0 0">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.45 0.4 0.35"></material>
+                </appearance>
+                <box size="0.15 0.15 0.15"></box>
+              </shape>
+            </transform>
+            <transform translation="10.5 0.3 1">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.4 0.38 0.33"></material>
+                </appearance>
+                <box size="0.12 0.1 0.14"></box>
+              </shape>
+            </transform>
+
+            <!-- Touch sensor on Earth for interactivity -->
+            <transform translation="8 0 0">
+              <touchSensor DEF="EARTH_TOUCH" description="Click Earth"></touchSensor>
+            </transform>
+
+          </scene>
+        </x3d>
+        <span class="x3d-label">Live X3D Scene · Drag to explore · Press R to reset view</span>
+      </div>
+      <p class="x3d-hint">🌍 Watch Earth and Mars orbit the Sun in real time · Saturn's rings use a cylinder with
+        transparency</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── FEATURE CARDS ── -->
+    <section style="max-width:1300px; padding:4rem 3rem;">
+      <div class="reveal">
+        <p class="section-label">Why Immersive 3D</p>
+        <h2 class="section-title">Experience Space <span style="color:var(--accent-gold)">Differently</span></h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card reveal">
+          <div class="info-card-icon">🚀</div>
+          <h3>3D Navigation</h3>
+          <p>X3D scenes let users rotate, zoom, and explore space environments interactively-impossible with flat
+            images.</p>
+        </div>
+        <div class="info-card reveal" style="transition-delay:0.1s">
+          <div class="info-card-icon">👨‍🚀</div>
+          <h3>sphere Models</h3>
+          <p>GLB/X3D models bring realistic sphere characters to life with full material and lighting support.</p>
+        </div>
+        <div class="info-card reveal" style="transition-delay:0.2s">
+          <div class="info-card-icon">🌌</div>
+          <h3>Real-Time Animation</h3>
+          <p>TimeSensor and OrientationInterpolator nodes drive planetary orbits and rotations in real time.</p>
+        </div>
+        <div class="info-card reveal" style="transition-delay:0.3s">
+          <div class="info-card-icon">🛸</div>
+          <h3>Sensor Interactions</h3>
+          <p>TouchSensor nodes allow users to click objects and trigger events, making exploration engaging.</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end page-content -->
+
+  <!-- Footer -->
+  <footer>
+    <div class="logo">SPACE EXPLORER</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Mission.html">Mission</a></li>
+      <li><a href="Products.html">Gear</a></li>
+      <li><a href="Team.html">Crew</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+    <p>Final Project 34501 · Website Immersive Browser Experience · Built with X3DOM &amp; model-viewer</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

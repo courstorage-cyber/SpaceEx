@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Explorer | Crew</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="https://www.x3dom.org/download/x3dom.js"></script>
+  <link rel="stylesheet" href="https://www.x3dom.org/download/x3dom.css" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <style>
+    model-viewer {
+      width: 100%;
+      height: 480px;
+      background: transparent;
+      --progress-bar-color: transparent;
+    }
+    .crew-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items:start; }
+    .crew-cards { display: flex; flex-direction: column; gap: 1.5rem; }
+    .crew-card {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      background: rgba(0,212,255,0.03);
+      border: 1px solid rgba(0,212,255,0.1);
+      padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+    .crew-card:hover { border-color: rgba(0,212,255,0.4); transform: translateX(6px); }
+    .crew-card.active { border-color: var(--accent-cyan); box-shadow: var(--glow-cyan); }
+    .crew-avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(0,212,255,0.3), rgba(26,5,51,0.8));
+      border: 1px solid rgba(0,212,255,0.3);
+      display: flex; align-items:center; justify-content:center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .crew-name {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--star-white);
+      margin-bottom: 0.25rem;
+    }
+    .crew-role {
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      font-family: var(--font-display);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+    .crew-bio { color: rgba(232,244,253,0.5); font-size: 0.8rem; line-height:1.6; font-weight:300; }
+    .model-wrap {
+      position: relative;
+      background: rgba(5,15,32,0.8);
+      border: 1px solid rgba(0,212,255,0.15);
+    }
+    .model-glow {
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse at 50% 80%, rgba(0,212,255,0.08) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    @media (max-width: 768px) { .crew-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="cursor"></div>
+  <div class="cursor-ring"></div>
+  <div class="stars-bg"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">SPACE&nbsp;EXPLORER</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Mission.html">Mission</a></li>
+      <li><a href="Products.html">Gear</a></li>
+      <li><a href="Team.html">Crew</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-content">
+
+    <div class="page-h">
+      <div class="page-h-inner">
+        <div class="accent-line"></div>
+        <p class="section-label">Meet the Crew · GLB Model Viewer</p>
+        <h1 class="section-title" style="font-size:clamp(2rem,5vw,4rem);">
+          Our <span style="color:var(--accent-cyan)">spheres</span>
+        </h1>
+        <p class="section-body">
+          The Explorer Program. Interact with the 3D sphere model -drag, zoom, and inspect every detail.
+        </p>
+      </div>
+    </div>
+
+    <section style="max-width:1300px; padding:4rem 3rem;">
+      <div class="crew-grid">
+
+        <!-- Left: 3D sphere viewer -->
+        <div class="model-wrap reveal">
+          <div class="model-glow"></div>
+          <model-viewer
+            src="assets/models/sphere.glb"
+            alt="3D sphere in EVA suit"
+            auto-rotate
+            auto-rotate-delay="0"
+            rotation-per-second="20deg"
+            camera-controls
+            shadow-intensity="0.8"
+            exposure="1.1"
+            camera-orbit="0deg 75deg 3m"
+          ></model-viewer>
+          <div style="padding:1rem 1.5rem; border-top:1px solid rgba(0,212,255,0.1);">
+            <p class="x3d-hint" style="margin:0;">
+              🧑‍🚀 Loaded from <code style="color:var(--accent-cyan);font-size:0.75rem;">assets/models/sphere.glb</code>
+              · Drag to orbit · Scroll to zoom
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Crew cards -->
+        <div class="reveal">
+          <p class="section-label">Mission Alpha Team</p>
+          <h2 class="section-title" style="margin-bottom:2rem;">
+            Crew <span style="color:var(--accent-gold)">Roster</span>
+          </h2>
+
+          <div class="crew-cards">
+            <div class="crew-card active">
+              <div class="crew-avatar">🧑‍🚀</div>
+              <div>
+                <div class="crew-name">CDR. NOVA CHEN</div>
+                <div class="crew-role">Mission Commander</div>
+                <p class="crew-bio">300+ hours EVA. Specialized in orbital mechanics and emergency procedures. Third deep-space mission.</p>
+              </div>
+            </div>
+            <div class="crew-card">
+              <div class="crew-avatar">👩‍🔬</div>
+              <div>
+                <div class="crew-name">DR. ARIA PATEL</div>
+                <div class="crew-role">Chief Science Officer</div>
+                <p class="crew-bio">Astrophysicist and xenobiologist. Leads experiments in microgravity protein folding and spectral analysis.</p>
+              </div>
+            </div>
+            <div class="crew-card">
+              <div class="crew-avatar">👨‍✈️</div>
+              <div>
+                <div class="crew-name">PILOT. KAI OKONKWO</div>
+                <div class="crew-role">Flight Operations</div>
+                <p class="crew-bio">Former military test pilot with 12 launches. Specialist in manual docking and emergency re-entry.</p>
+              </div>
+            </div>
+            <div class="crew-card">
+              <div class="crew-avatar">🔧</div>
+              <div>
+                <div class="crew-name">ENG. YUKI SATO</div>
+                <div class="crew-role">Systems Engineer</div>
+                <p class="crew-bio">Maintains all life support and propulsion systems. Record holder for fastest EVA repair at 42 minutes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- X3D Scene for crew section: sphere placeholder in X3D -->
+    <section style="max-width:1300px; padding:2rem 3rem 5rem;">
+      <div class="reveal" style="margin-bottom:2rem;">
+        <p class="section-label">X3D Companion Scene</p>
+        <h2 class="section-title">Command <span style="color:var(--accent-cyan)">Pod</span> Interior</h2>
+        <p class="section-body">An X3D scene visualizing the command pod layout where the crew operates.</p>
+      </div>
+
+      <div class="x3d-wrapper reveal">
+        <x3d width="100%" height="340px">
+          <scene>
+            <background skyColor="0.02 0.05 0.12"></background>
+            <viewpoint position="0 2 12" orientation="1 0 0 -0.15" description="Command Pod"></viewpoint>
+            <directionalLight direction="0 -1 -0.5" intensity="0.8" color="0.7 0.85 1"></directionalLight>
+            <pointLight location="0 3 0" intensity="0.8" color="0.5 0.7 1" radius="15"></pointLight>
+            <ambientLight intensity="0.25"></ambientLight>
+
+            <!-- Floor -->
+            <transform translation="0 -1.5 0">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.15 0.17 0.2" specularColor="0.3 0.3 0.35" shininess="0.4"></material>
+                </appearance>
+                <box size="10 0.15 6"></box>
+              </shape>
+            </transform>
+
+            <!-- Back wall -->
+            <transform translation="0 1 -3">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.12 0.14 0.18" specularColor="0.2 0.2 0.25"></material>
+                </appearance>
+                <box size="10 5 0.15"></box>
+              </shape>
+            </transform>
+
+            <!-- Control panel (center) -->
+            <transform translation="0 -0.5 -1.5" rotation="1 0 0 0.35">
+              <shape>
+                <appearance>
+                  <material diffuseColor="0.2 0.22 0.28" specularColor="0.5 0.5 0.6" shininess="0.6"></material>
+                </appearance>
+                <box size="5 0.12 2.5"></box>
+              </shape>
+            </transform>
+
+            <!-- Screens (emissive boxes) -->
+            <transform translation="-1.5 0.4 -2.2" rotation="1 0 0 0.3">
+              <shape>
+                <appearance>
+                  <material emissiveColor="0.1 0.4 0.9" diffuseColor="0 0 0"></material>
+                </appearance>
+                <box size="1.6 1 0.04"></box>
+              </shape>
+            </transform>
+            <transform translation="0 0.4 -2.2" rotation="1 0 0 0.3">
+              <shape>
+                <appearance>
+                  <material emissiveColor="0.05 0.7 0.4" diffuseColor="0 0 0"></material>
+                </appearance>
+                <box size="1.6 1 0.04"></box>
+              </shape>
+            </transform>
+            <transform translation="1.5 0.4 -2.2" rotation="1 0 0 0.3">
+              <shape>
+                <appearance>
+                  <material emissiveColor="0.8 0.3 0.1" diffuseColor="0 0 0"></material>
+                </appearance>
+                <box size="1.6 1 0.04"></box>
+              </shape>
+            </transform>
+
+            <!-- Command seats -->
+            <transform translation="-1 -1 0">
+              <shape>
+                <appearance><material diffuseColor="0.2 0.2 0.25"></material></appearance>
+                <box size="0.8 0.1 0.8"></box>
+              </shape>
+            </transform>
+            <transform translation="1 -1 0">
+              <shape>
+                <appearance><material diffuseColor="0.2 0.2 0.25"></material></appearance>
+                <box size="0.8 0.1 0.8"></box>
+              </shape>
+            </transform>
+
+            <!-- Blinking indicator light (emissive sphere) -->
+            <transform DEF="BLINK_GROUP" translation="0 0.8 -2.6">
+              <timeSensor DEF="BLINK_T" cycleInterval="1.5" loop="true"></timeSensor>
+              <shape>
+                <appearance>
+                  <material DEF="BLINK_MAT" emissiveColor="0 1 0.4" diffuseColor="0 0 0"></material>
+                </appearance>
+                <sphere radius="0.1"></sphere>
+              </shape>
+            </transform>
+
+            <touchSensor description="Command Pod-Interactive X3D Scene"></touchSensor>
+          </scene>
+        </x3d>
+        <span class="x3d-label">X3D Command Pod · Emissive screens &amp; sensor interaction</span>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="logo">SPACE EXPLORER</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Mission.html">Mission</a></li>
+      <li><a href="Products.html">Gear</a></li>
+      <li><a href="Team.html">Crew</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+    </ul>
+    <p>Final Project 34501 · Website Immersive Browser Experience</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Crew card click interactivity
+    document.querySelectorAll('.crew-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.crew-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
